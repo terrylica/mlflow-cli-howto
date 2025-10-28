@@ -1,0 +1,100 @@
+version: 1.0.0
+date: 2025-10-27
+description: |
+  Documentation consolidation map for Phase Month 1.
+  Intent: Reduce 25 → 12 files, eliminate 21% duplication to <5%.
+
+current-count: 25
+target-count: 12
+
+consolidation-strategy:
+  keep-as-is:
+    - file: START_HERE.md
+      reason: Navigation hub, entry point
+      size-kb: 8
+
+    - file: CLAUDE.md
+      reason: Project instructions for Claude Code
+      size-kb: 16
+
+    - file: README.md
+      reason: Standard repository documentation
+      size-kb: 4
+
+    - file: MLFLOW_INSTANCE_SUMMARY.md
+      reason: Production instance details (14+ experiments)
+      size-kb: 12
+
+    - file: MULTI_ENVIRONMENT_SETUP.md
+      reason: Multi-environment guide (new in Week 2)
+      size-kb: 6
+
+    - file: REFACTORING_STATUS.md
+      reason: Current refactoring status (new in Week 1)
+      size-kb: 8
+
+  consolidate:
+    - target: RESEARCH.md
+      intent: Single research summary with abstractions
+      sources:
+        - FINAL_REPORT.md
+        - MLFLOW_CLI_AI_AGENT_RESEARCH_REPORT.md
+        - MLFLOW_CLI_RECOMMENDATIONS.md
+        - RESEARCH_INDEX.md
+        - RESEARCH_SUMMARY.md
+        - EXECUTIVE_SUMMARY.md
+      duplication-eliminated: 35%
+
+    - target: QUICK_START.md
+      intent: Unified quick start guide
+      sources:
+        - AI_AGENT_QUICK_REFERENCE.md
+        - QUICK_REFERENCE.md
+        - DOPPLER_QUICK_START.md
+      duplication-eliminated: 40%
+
+    - target: CLI_ANALYSIS.md
+      intent: CLI design patterns and terminal capabilities
+      sources:
+        - AI_FRIENDLY_CLI_DESIGN_GUIDELINES.md
+        - claude_code_patterns.md
+        - cli_comparison_analysis.md
+        - INTERACTIVE_FEEDBACK_PATTERNS.md
+        - TERMINAL_CAPABILITIES_REPORT.md
+        - TERMINAL_INTEGRATION_SUMMARY.md
+      duplication-eliminated: 30%
+
+    - target: DOPPLER_PATTERNS.md
+      intent: Doppler credential patterns and validation
+      sources:
+        - DOPPLER_MLFLOW_BEST_PRACTICES.md
+        - COMPANY_MLFLOW_VALIDATION.md
+      duplication-eliminated: 25%
+
+    - target: ONBOARDING.md
+      intent: Team onboarding guide (15-minute setup)
+      sources: []
+      new: true
+
+  delete:
+    - file: REFACTORING_PLAN.md
+      reason: Replaced by refactoring-plan.yaml (machine-readable)
+
+    - file: TRANSFER_VERIFICATION.md
+      reason: One-time verification, archive after consolidation
+
+result-files:
+  - START_HERE.md
+  - CLAUDE.md
+  - README.md
+  - MLFLOW_INSTANCE_SUMMARY.md
+  - MULTI_ENVIRONMENT_SETUP.md
+  - REFACTORING_STATUS.md
+  - RESEARCH.md
+  - QUICK_START.md
+  - CLI_ANALYSIS.md
+  - DOPPLER_PATTERNS.md
+  - ONBOARDING.md
+  - refactoring-plan.yaml
+
+total-count: 12

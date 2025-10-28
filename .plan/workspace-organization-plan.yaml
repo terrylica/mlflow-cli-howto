@@ -1,0 +1,103 @@
+version: 1.0.0
+date: 2025-10-27
+description: |
+  Workspace organization plan to reduce root directory clutter.
+  Intent: Clean root with standard structure (README, CLAUDE.md, pyproject.toml).
+
+current-root-files: 20
+target-root-files: 4
+
+organization-strategy:
+  keep-in-root:
+    - README.md
+    - CLAUDE.md
+    - pyproject.toml
+    - uv.lock
+    reason: Standard repository files, entry points
+
+  move-to-docs:
+    files:
+      - START_HERE.md
+      - ONBOARDING.md
+      - QUICK_START.md
+      - RESEARCH.md
+      - CLI_ANALYSIS.md
+      - DOPPLER_PATTERNS.md
+      - METRICS_GUIDE.md
+      - MLFLOW_INSTANCE_SUMMARY.md
+      - MULTI_ENVIRONMENT_SETUP.md
+      - REFACTORING_STATUS.md
+    reason: Documentation files, 10 files → docs/
+
+  move-to-scripts:
+    files:
+      - find_best_model.py
+      - analyze_per_symbol.py
+      - AI_AGENT_INTEGRATION_EXAMPLES.py
+    reason: Example/analysis scripts, 3 files → scripts/
+
+  move-to-scripts-validation:
+    files:
+      - test_company_mlflow_python.py
+      - test_company_mlflow.sh
+      - setup_mlflow_doppler.sh
+    reason: Validation/setup scripts, 3 files → scripts/validation/
+
+  move-to-plan:
+    files:
+      - refactoring-plan.yaml
+      - doc-consolidation-map.yaml
+      - workspace-organization-plan.yaml
+    reason: Planning artifacts, 3 files → .plan/ (hidden directory)
+
+result-structure:
+  root:
+    - README.md
+    - CLAUDE.md
+    - pyproject.toml
+    - uv.lock
+    - .gitignore
+    - src/
+    - tests/
+    - config/
+    - docs/
+    - scripts/
+    - archive/
+    - .plan/
+    - .venv/
+    - mlruns/
+
+  docs-directory:
+    - START_HERE.md
+    - ONBOARDING.md
+    - QUICK_START.md
+    - RESEARCH.md
+    - CLI_ANALYSIS.md
+    - DOPPLER_PATTERNS.md
+    - METRICS_GUIDE.md
+    - MLFLOW_INSTANCE_SUMMARY.md
+    - MULTI_ENVIRONMENT_SETUP.md
+    - REFACTORING_STATUS.md
+
+  scripts-directory:
+    - find_best_model.py
+    - analyze_per_symbol.py
+    - AI_AGENT_INTEGRATION_EXAMPLES.py
+    - validation/test_company_mlflow_python.py
+    - validation/test_company_mlflow.sh
+    - validation/setup_mlflow_doppler.sh
+
+  plan-directory:
+    - refactoring-plan.yaml
+    - doc-consolidation-map.yaml
+    - workspace-organization-plan.yaml
+
+cross-reference-updates:
+  - file: README.md
+    updates: Link to docs/START_HERE.md
+  - file: CLAUDE.md
+    updates: Update all /Users/terryli/eon/mlflow-cli-howto/*.md → docs/*.md
+  - file: docs/*.md
+    updates: Update all *.md cross-references to docs/*.md
+  - file: scripts/*.py
+    updates: Update all documentation references to docs/

@@ -1,0 +1,114 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.virtualenv/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+coverage.xml
+*.cover
+.cache
+nosetests.xml
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Linters
+.ruff_cache/
+
+# MLflow local tracking store (use remote tracking server)
+mlruns/
+
+# Link validation (lychee)
+.lychee*
+.lychee-results.json
+.lychee-results.txt
+.lycheecache
+
+# Dependency lock files (uv)
+# Note: For libraries, ignore lock files; for applications, track them
+# This is a research repository, treating as library
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+*.log.*
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Secrets (defense in depth - Doppler should handle this)
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.yaml
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Documentation build artifacts
+site/
+_build/
+.doctrees/

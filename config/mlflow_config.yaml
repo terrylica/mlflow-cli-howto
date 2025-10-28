@@ -1,0 +1,37 @@
+version: 1.0.0
+default_environment: dev
+
+# Multi-environment configuration for MLflow CLI operations
+# Intent: Enable dev/staging/prod separation without code changes
+# SLOs:
+#   - Availability: Fail fast on invalid environment references
+#   - Correctness: Environment-specific Doppler credential mapping
+#   - Observability: Clear environment identification in logs
+#   - Maintainability: Single config file for all environments
+
+environments:
+  dev:
+    description: Development environment for local testing and experimentation
+    doppler:
+      project: claude-config
+      config: dev
+    # Optional: Direct tracking URI (overrides Doppler if set)
+    # tracking_uri: "http://user:pass@localhost:5000"
+
+  staging:
+    description: Staging environment for pre-production validation
+    doppler:
+      project: claude-config
+      config: staging
+
+  prod:
+    description: Production environment for live MLflow operations
+    doppler:
+      project: claude-config
+      config: prod
+
+# Validation rules (enforced by ConfigLoader):
+# - environments.*.doppler.project: required (string)
+# - environments.*.doppler.config: required (string)
+# - environments.*.tracking_uri: optional (string, overrides Doppler)
+# - default_environment: must exist in environments keys

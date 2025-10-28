@@ -1,0 +1,226 @@
+MLflow CLI Empirical Test Report - Executive Summary
+=====================================================
+Test Date: 2025-10-25
+Environment: macOS (Darwin 24.6.0), zsh, Python 3.13.6
+MLflow Version: 3.5.1
+Installation: uvx mlflow
+
+OVERALL ASSESSMENT: 8.5/10 - HIGHLY SUITABLE FOR AI AGENTS
+==========================================================
+
+KEY FINDINGS:
+
+✅ SUCCESSES:
+1. Installation via uvx works flawlessly (no PATH pollution)
+2. JSON output available for critical commands (runs describe, runs create)
+3. CSV export perfect for bulk analysis (all metrics/params included)
+4. Python API integration works alongside CLI
+5. NEW AI-specific features: ai-commands, mcp server, traces
+6. Perfect compatibility with macOS/zsh/Ghostty
+7. Comprehensive ML workflow support
+
+⚠️ LIMITATIONS:
+1. Some commands lack JSON output (experiments search, runs list)
+2. No shell completion for uvx-based execution
+3. Python exception errors (not structured JSON)
+4. Inconsistent --env-file support
+
+TESTED COMMANDS:
+===============
+
+Experiments:
+- mlflow experiments create -n <name>        → Plain text output
+- mlflow experiments search                  → Table output (no JSON)
+- mlflow experiments csv --experiment-id ID  → CSV with all metrics/params ✅
+
+Runs:
+- mlflow runs create --experiment-id ID      → JSON output ✅
+- mlflow runs list --experiment-id ID        → Table output
+- mlflow runs describe --run-id ID           → JSON output ✅ (complete)
+
+AI Features:
+- mlflow ai-commands list                    → Text list
+- mlflow ai-commands get genai/analyze_exp   → YAML + Markdown workflow ✅
+- mlflow traces search --output json         → JSON output ✅
+
+Diagnostics:
+- mlflow doctor                              → System info
+
+JSON OUTPUT ANALYSIS:
+====================
+
+Commands with JSON output:
+- runs create          → {"run_id": "...", "experiment_id": "...", "status": "..."}
+- runs describe        → Complete run data (metrics, params, tags, metadata)
+- traces search        → Trace data with --output json flag
+
+Commands without JSON:
+- experiments search   → Table only
+- runs list           → Table only
+- Workaround: Use Python API or CSV export
+
+CSV EXPORT CAPABILITIES:
+=======================
+
+mlflow experiments csv --experiment-id ID
+
+Output columns:
+- run_id, experiment_id, status, artifact_uri
+- start_time, end_time
+- metrics.* (all metrics as columns)
+- params.* (all params as columns)
+- tags.* (all tags as columns)
+
+Use case: Perfect for AI agents to compare runs, find best models
+
+PYTHON API INTEGRATION:
+======================
+
+Works seamlessly with uv run:
+
+import mlflow
+mlflow.set_tracking_uri("file://...")
+
+# Returns pandas DataFrame
+runs = mlflow.search_runs(experiment_ids=["id"], max_results=5)
+
+# JSON-serializable
+run = mlflow.get_run("run_id")
+run.data.metrics  # {"accuracy": 0.95, "loss": 0.05}
+run.data.params   # {"learning_rate": "0.01", ...}
+
+AI-SPECIFIC FEATURES:
+====================
+
+1. ai-commands: Provides LLM workflow prompts
+   - genai/analyze_experiment: Complete trace analysis workflow
+   - Hypothesis-driven approach documented
+   - Step-by-step instructions for AI agents
+
+2. mcp server: Model Context Protocol support
+   - Exposes MLflow to MCP-compatible clients
+   - Potential for Claude Desktop integration
+
+3. traces: GenAI/LLM tracing
+   - Comprehensive schema (info, spans, assessments, feedback)
+   - Filter by status, timestamp, metadata
+   - Field extraction: info.trace_id, data.spans.*.name
+   - Perfect for debugging LLM applications
+
+REAL-WORLD AI AGENT WORKFLOW:
+=============================
+
+Tested: Find best model run based on accuracy
+
+export MLFLOW_TRACKING_URI="file:///.../mlruns"
+EXP_ID="200087079280821310"
+
+# List experiments
+uvx mlflow experiments search
+
+# Export runs to CSV
+uvx mlflow experiments csv --experiment-id $EXP_ID > runs.csv
+
+# Find best run (by accuracy - column 9)
+BEST_RUN=$(tail -n +2 runs.csv | sort -t, -k9 -rn | head -1 | cut -d, -f1)
+
+# Get full details
+uvx mlflow runs describe --run-id $BEST_RUN
+
+Result: ✅ SUCCESSFUL - AI agent can parse and analyze
+
+ENVIRONMENT INTEGRATION:
+=======================
+
+uvx location: /Users/terryli/.local/bin/uvx
+mlflow: Not in PATH (accessed via uvx only)
+
+Tracking URI methods:
+1. export MLFLOW_TRACKING_URI="file://..."
+2. uvx mlflow --env-file mlflow.env <command>
+3. Python: mlflow.set_tracking_uri("...")
+
+Shell compatibility:
+- zsh: ✅ Perfect
+- Ghostty: ✅ No issues
+- Command substitution: ✅ Works
+- Environment variables: ✅ Works
+
+COMPARISON TO USER'S TOOLS:
+==========================
+
+vs GitHub CLI (gh):
+- Similarity: Both provide human + machine output formats
+- MLflow weakness: Inconsistent --json support
+- MLflow strength: ML-specific features
+
+vs uv/cargo:
+- MLflow slower installation (Python deps vs compiled binaries)
+- MLflow weaker offline support
+- MLflow strength: Comprehensive ML tracking
+
+RECOMMENDATIONS FOR AI AGENTS:
+==============================
+
+Preferred patterns:
+1. Use JSON commands: runs describe, traces search --output json
+2. Use CSV export: experiments csv for bulk analysis
+3. Use Python API: For complex filtering (with uv run)
+
+Error handling:
+- Check exit codes ($?)
+- Filter stderr (2>/dev/null for clean output)
+- Parse Python exceptions when needed
+
+Environment setup:
+- Create mlflow.env file with MLFLOW_TRACKING_URI
+- Use export for persistent sessions
+- Use --env-file for isolated execution
+
+SPECIFIC IMPROVEMENTS NEEDED:
+============================
+
+For MLflow developers:
+1. Add --json flag to ALL commands (like gh CLI)
+2. Structured error output (--error-format json)
+3. Shell completion for uvx
+4. Consistent --env-file support
+
+For AI agent developers:
+1. Use hybrid approach (CLI + Python API + CSV)
+2. Implement robust error handling
+3. Leverage ai-commands workflows
+4. Consider MCP integration
+
+TEST ARTIFACTS:
+==============
+
+Location: /tmp/mlflow-cli-ai-agent-research/
+
+Files created:
+- mlruns/ - Tracking database (SQLite + file artifacts)
+- test_mlflow.py - Test script with metrics/params
+- test_api_integration.py - Python API test
+- ai_agent_workflow.sh - Workflow simulation
+- experiment_runs.csv - CSV export sample
+
+Test data:
+- Experiment: test-experiment (ID: 200087079280821310)
+- Runs: 3 total (2 with metrics, 1 empty)
+- Metrics: accuracy, loss, train_loss
+- Params: learning_rate, epochs, batch_size
+
+FINAL VERDICT:
+=============
+
+MLflow CLI is HIGHLY SUITABLE for AI agent operations with some caveats:
+
+✅ Use for: Run management, trace analysis, bulk exports
+⚠️ Workaround: Use Python API for operations lacking JSON output
+✅ Integration: Works perfectly with uvx, uv run, macOS, zsh, Ghostty
+✅ Future: AI-specific features show MLflow's commitment to LLM workflows
+
+Score: 8.5/10
+Recommendation: ADOPT with Python API fallback pattern
+
+End of Summary
