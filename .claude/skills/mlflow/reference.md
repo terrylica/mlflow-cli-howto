@@ -21,22 +21,22 @@ Technical specifications for MLflow tracking server and command taxonomy.
 
 ## Available Experiments
 
-| ID  | Name                          | Purpose                | Runs |
-| --- | ----------------------------- | ---------------------- | ---- |
-| 1   | crypto_backtest               | Backtest runs          | 100+ |
-| 11  | crypto_training               | Main training pipeline | -    |
-| 29  | backtest                      | General backtest       | -    |
-| 30  | model_refresh                 | Model retraining       | -    |
-| 9   | xgbc_capital_allocation       | Capital allocation     | -    |
-| 3   | commodity_training            | Commodity models       | -    |
-| 4   | touchstone_service            | Service integration    | -    |
-| 7   | crypto_retrain                | Retraining pipeline    | -    |
-| 0   | Default                       | Default experiment     | -    |
-| 2   | crypto_training_1712160000000 | Timestamped training   | -    |
-| 22  | crypto_training_1745816767856 | Timestamped training   | -    |
-| 26  | crypto_training_1748707200000 | Timestamped training   | -    |
-| 27  | crypto_training_1714530327856 | Timestamped training   | -    |
-| 31  | crypto_training_1756710000000 | Timestamped training   | -    |
+| ID | Name | Purpose | Runs |
+| --- | --- | --- | --- |
+| 1 | crypto_backtest | Backtest runs | 100+ |
+| 11 | crypto_training | Main training pipeline | - |
+| 29 | backtest | General backtest | - |
+| 30 | model_refresh | Model retraining | - |
+| 9 | xgbc_capital_allocation | Capital allocation | - |
+| 3 | commodity_training | Commodity models | - |
+| 4 | touchstone_service | Service integration | - |
+| 7 | crypto_retrain | Retraining pipeline | - |
+| 0 | Default | Default experiment | - |
+| 2 | crypto_training_1712160000000 | Timestamped training | - |
+| 22 | crypto_training_1745816767856 | Timestamped training | - |
+| 26 | crypto_training_1748707200000 | Timestamped training | - |
+| 27 | crypto_training_1714530327856 | Timestamped training | - |
+| 31 | crypto_training_1756710000000 | Timestamped training | - |
 
 **Discovery**: Use `uv run mlflow-agent discover --pattern "crypto_.*"` to query dynamically.
 
@@ -143,15 +143,15 @@ Compare training vs test metrics:
 
 ### JSON Output Support Matrix
 
-| Command            | JSON | CSV | Table | Notes                          |
-| ------------------ | ---- | --- | ----- | ------------------------------ |
-| runs describe      | ✅   | ❌  | ❌    | Complete run metadata          |
-| runs list          | ❌   | ❌  | ✅    | Requires table parsing         |
-| experiments search | ❌   | ❌  | ✅    | Use discover command instead   |
-| experiments csv    | ❌   | ✅  | ❌    | Bulk export                    |
-| traces search      | ✅   | ❌  | ✅    | GenAI tracing (not applicable) |
-| traces get         | ✅   | ❌  | ❌    | Trace details (not applicable) |
-| artifacts list     | ✅   | ❌  | ❌    | Model artifacts                |
+| Command | JSON | CSV | Table | Notes |
+| --- | --- | --- | --- | --- |
+| runs describe | ✅ | ❌ | ❌ | Complete run metadata |
+| runs list | ❌ | ❌ | ✅ | Requires table parsing |
+| experiments search | ❌ | ❌ | ✅ | Use discover command instead |
+| experiments csv | ❌ | ✅ | ❌ | Bulk export |
+| traces search | ✅ | ❌ | ✅ | GenAI tracing (not applicable) |
+| traces get | ✅ | ❌ | ❌ | Trace details (not applicable) |
+| artifacts list | ✅ | ❌ | ❌ | Model artifacts |
 
 ### Field Extraction
 
